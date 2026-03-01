@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caftan LB — Location de Caftans Marocains</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --white: #faf8f5; --cream: #f0ebe2; --sand: #e0d8cc;
+  --stone: #b8afa2; --black: #0d0c0b; --dark: #1a1714;
+  --gold: #b8924a; --muted: #8a8078; --text: #2c2620;
+}
+html { scroll-behavior: smooth; }
+body { font-family: "DM Sans", sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 300;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 52px;
+  background: rgba(250,248,245,0.96); backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+.logo { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.1em; color: var(--black); }
+.logo em { font-style: italic; color: var(--gold); }
+.nav-sub { font-size: 0.52rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--stone); }
+.nav-right { display: flex; align-items: center; gap: 28px; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav-links a:hover { color: var(--black); }
+.nav-cta { background: var(--black); color: var(--white); padding: 9px 22px; text-decoration: none; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; transition: background .2s; }
+.nav-cta:hover { background: var(--dark); }
+
+.hero { min-height: 100vh; padding-top: 64px; display: grid; grid-template-columns: 1fr 1fr; }
+.hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 60px; background: var(--white); border-right: 1px solid var(--cream); }
+.hero-kicker { font-size: 0.54rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; margin-bottom: 24px; animation: fadeUp .9s ease both; }
+.hero-kicker::before { content:""; width:26px; height:1px; background:var(--gold); }
+.hero-h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(3rem, 5vw, 5.5rem); font-weight: 300; line-height: 1.08; color: var(--black); animation: fadeUp .9s .1s ease both; }
+.hero-h1 em { font-style: italic; color: var(--gold); display: block; }
+.hero-line { width: 44px; height: 1px; background: var(--sand); margin: 28px 0; animation: fadeUp .9s .18s ease both; }
+.hero-desc { font-size: .87rem; font-weight: 300; line-height: 2; color: var(--muted); max-width: 380px; margin-bottom: 44px; animation: fadeUp .9s .26s ease both; }
+.hero-btns { display: flex; gap: 10px; animation: fadeUp .9s .34s ease both; }
+.btn-dark { background: var(--black); color: var(--white); border: 1px solid var(--black); padding: 13px 36px; text-decoration: none; font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; font-family: "DM Sans",sans-serif; transition: all .22s; }
+.btn-dark:hover { background: transparent; color: var(--black); }
+.btn-line { border: 1px solid var(--sand); color: var(--muted); padding: 13px 36px; text-decoration: none; font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; font-family: "DM Sans",sans-serif; transition: all .22s; }
+.btn-line:hover { border-color: var(--black); color: var(--black); }
+.hero-stats { display: flex; gap: 36px; margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--cream); animation: fadeUp .9s .42s ease both; }
+.stat-n { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; font-weight: 300; line-height: 1; }
+.stat-l { font-size: .54rem; letter-spacing: .18em; text-transform: uppercase; color: var(--stone); margin-top: 4px; }
+.hero-right { position: relative; overflow: hidden; background: var(--cream); }
+.hero-right img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+.collection { padding: 100px 52px; background: var(--white); }
+.col-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+.section-tag { font-size: .54rem; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 10px; }
+.section-tag::before { content:""; width:22px; height:1px; background:var(--gold); }
+.section-h2 { font-family: "Cormorant Garamond", serif; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 300; margin-top: 10px; }
+.section-h2 em { font-style: italic; color: var(--gold); }
+.ig-link { font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--muted); border-bottom: 1px solid var(--sand); padding-bottom: 2px; transition: all .2s; }
+.ig-link:hover { color: var(--black); border-color: var(--black); }
+.nouveaute-banner { background: var(--black); color: var(--gold); font-size: .5rem; letter-spacing: .28em; text-transform: uppercase; text-align: center; padding: 11px; margin-bottom: 3px; }
+
+.caftan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 3px; }
+
+/* CHECKBOXES — pill toggle style */
+.caftan-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.check-item { cursor: pointer; }
+.check-item input[type="checkbox"] { display: none; }
+.check-item span {
+  display: inline-block; padding: 8px 16px;
+  font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 300;
+  border: 1px solid var(--sand); color: var(--muted);
+  transition: all .18s; white-space: nowrap;
+}
+.check-item input[type="checkbox"]:checked + span {
+  background: var(--black); color: var(--white); border-color: var(--black);
+}
+.check-item:hover span { border-color: var(--stone); color: var(--text); }
+.caftan-card { background: var(--cream); }
+
+/* SLIDER — key fix: overflow:hidden on wrapper, 100% width slides */
+.card-slider {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--sand);
+  cursor: grab;
+}
+.card-slider:active { cursor: grabbing; }
+.slides-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+.slides-track.animating {
+  transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+}
+.slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.slide img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; pointer-events:none; }
+.slide video { width:100%; height:100%; object-fit:cover; display:block; }
+
+.dots { position:absolute; bottom:12px; left:0; right:0; display:flex; justify-content:center; gap:6px; z-index:20; pointer-events:none; }
+.dot { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,0.4); border:none; padding:0; cursor:pointer; pointer-events:all; transition:background .2s,transform .2s; }
+.dot.active { background:#fff; transform:scale(1.3); }
+.arr { position:absolute; top:50%; transform:translateY(-50%); width:32px; height:32px; border-radius:50%; background:rgba(250,248,245,0.9); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.8rem; z-index:20; opacity:0; transition:opacity .2s; box-shadow:0 2px 8px rgba(0,0,0,0.15); }
+.card-slider:hover .arr { opacity:1; }
+.arr-p { left:10px; }
+.arr-n { right:10px; }
+
+.card-info { padding:20px 22px 24px; border-top:1px solid var(--sand); }
+.card-badge { display:inline-block; font-size:.44rem; letter-spacing:.2em; text-transform:uppercase; background:var(--black); color:var(--white); padding:4px 10px; margin-bottom:10px; }
+.card-badge.new { background:var(--gold); color:var(--black); }
+.card-name { font-family:"Cormorant Garamond",serif; font-size:1.3rem; font-weight:400; color:var(--black); line-height:1.2; }
+.card-name em { font-style:italic; color:var(--gold); }
+.card-price { font-size:.7rem; letter-spacing:.08em; color:var(--muted); margin-top:6px; }
+.card-price strong { color:var(--black); font-weight:400; }
+.card-btn { display:inline-block; margin-top:16px; background:var(--black); color:var(--white); padding:10px 24px; text-decoration:none; font-size:.54rem; letter-spacing:.2em; text-transform:uppercase; font-family:"DM Sans",sans-serif; transition:all .2s; border:1px solid var(--black); }
+.card-btn:hover { background:transparent; color:var(--black); }
+.card-placeholder .card-slider { background:var(--cream); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; }
+.ph-icon { font-size:2rem; opacity:.18; }
+.ph-txt { font-size:.5rem; letter-spacing:.28em; text-transform:uppercase; color:var(--stone); text-align:center; line-height:2; }
+
+.how { padding:100px 52px; background:var(--black); }
+.how .section-h2 { color:var(--white); }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; margin-top:52px; }
+.step { padding:44px 32px; background:rgba(255,255,255,.025); border:1px solid rgba(255,255,255,.07); transition:all .3s; }
+.step:hover { background:rgba(255,255,255,.05); border-color:rgba(184,146,74,.25); }
+.step-n { font-family:"Cormorant Garamond",serif; font-size:3rem; font-weight:300; color:rgba(184,146,74,.18); margin-bottom:20px; line-height:1; }
+.step-ico { font-size:1.3rem; margin-bottom:14px; }
+.step-t { font-size:.82rem; font-weight:400; color:var(--white); margin-bottom:10px; }
+.step-b { font-size:.76rem; font-weight:300; color:rgba(250,248,245,.4); line-height:1.85; }
+.step-note { font-size:.68rem; font-weight:300; color:var(--gold); margin-top:8px; font-style:italic; }
+
+.conditions { padding:80px 52px; background:var(--cream); }
+.conditions-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:48px; }
+.cond { padding:36px 32px; background:var(--white); border:1px solid transparent; transition:border-color .3s; }
+.cond:hover { border-color:var(--sand); }
+.cond-ico { font-size:1.4rem; margin-bottom:16px; }
+.cond-t { font-size:.8rem; font-weight:400; color:var(--black); margin-bottom:8px; }
+.cond-b { font-size:.76rem; font-weight:300; color:var(--muted); line-height:1.85; }
+
+.zones { padding:80px 52px; background:var(--white); }
+.zones-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-top:48px; }
+.zone { padding:44px; background:var(--black); color:var(--white); }
+.zone-city { font-family:"Cormorant Garamond",serif; font-size:1.8rem; font-weight:300; color:var(--gold); margin-bottom:10px; }
+.zone-city em { font-style:italic; }
+.zone-b { font-size:.8rem; font-weight:300; color:rgba(250,248,245,.5); line-height:1.85; }
+
+.temos { padding:100px 52px; background:var(--cream); }
+.temo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:52px; }
+.temo { padding:40px; background:var(--white); border:1px solid transparent; transition:border-color .3s; }
+.temo:hover { border-color:var(--sand); }
+.temo-stars { color:var(--gold); font-size:.66rem; letter-spacing:3px; margin-bottom:16px; }
+.temo-text { font-family:"Cormorant Garamond",serif; font-size:1.05rem; font-weight:300; font-style:italic; line-height:1.85; color:var(--text); margin-bottom:26px; }
+.temo-author { display:flex; align-items:center; gap:10px; }
+.temo-av { width:30px; height:30px; border-radius:50%; background:var(--black); display:flex; align-items:center; justify-content:center; font-size:.68rem; color:var(--white); flex-shrink:0; }
+.temo-nm { font-size:.68rem; font-weight:400; }
+.temo-lc { font-size:.56rem; color:var(--muted); margin-top:2px; }
+
+.commande { padding:100px 52px; background:var(--white); }
+.commande-inner { max-width:680px; margin:0 auto; }
+.commande-sub { font-size:.84rem; font-weight:300; color:var(--muted); line-height:2; margin-top:14px; margin-bottom:48px; }
+.form { display:flex; flex-direction:column; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; }
+.fg { position:relative; padding:18px 0 6px; border-bottom:1px solid var(--cream); margin-bottom:2px; }
+.fg label { display:block; font-size:.48rem; letter-spacing:.34em; text-transform:uppercase; color:var(--stone); margin-bottom:7px; }
+.fg input,.fg textarea,.fg select { width:100%; background:transparent; border:none; outline:none; font-family:"DM Sans",sans-serif; font-size:.86rem; font-weight:300; color:var(--text); }
+.fg input::placeholder,.fg textarea::placeholder { color:var(--sand); }
+.fg select { color:var(--text); -webkit-appearance:none; }
+.fg select option { background:var(--white); }
+.fg textarea { min-height:64px; resize:none; }
+.fg::after { content:""; position:absolute; bottom:-1px; left:0; width:0; height:1px; background:var(--black); transition:width .4s; }
+.fg:focus-within::after { width:100%; }
+.fg:focus-within label { color:var(--black); }
+.form-note { font-size:.68rem; color:var(--stone); text-align:center; margin-top:24px; line-height:1.9; }
+.form-submit { text-align:center; margin-top:36px; }
+.btn-submit { background:var(--black); color:var(--white); border:1px solid var(--black); padding:15px 56px; font-family:"DM Sans",sans-serif; font-size:.56rem; letter-spacing:.26em; text-transform:uppercase; cursor:pointer; transition:all .22s; }
+.btn-submit:hover { background:transparent; color:var(--black); }
+.form-success { display:none; margin-top:22px; padding:16px 22px; border:1px solid var(--sand); background:var(--cream); font-size:.76rem; color:var(--text); text-align:center; }
+
+.ig { padding:80px 52px; background:var(--black); text-align:center; }
+.ig .section-h2 { color:var(--white); margin:14px 0 10px; }
+.ig .section-h2 em { color:var(--gold); }
+.ig-sub { font-size:.8rem; color:rgba(250,248,245,.38); margin-bottom:36px; }
+.ig-btn { display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(250,248,245,.2); color:var(--white); padding:13px 40px; text-decoration:none; font-size:.56rem; letter-spacing:.22em; text-transform:uppercase; transition:all .28s; }
+.ig-btn svg { width:14px; height:14px; fill:currentColor; }
+.ig-btn:hover { border-color:var(--white); }
+.ig-handle { margin-top:18px; font-size:.6rem; color:rgba(250,248,245,.22); letter-spacing:.18em; }
+
+footer { background:var(--black); padding:40px 52px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; border-top:1px solid rgba(255,255,255,.05); }
+.f-logo { font-family:"Cormorant Garamond",serif; font-size:1.3rem; color:var(--white); letter-spacing:.1em; }
+.f-logo em { font-style:italic; color:var(--gold); }
+.f-links { display:flex; gap:24px; list-style:none; }
+.f-links a { font-size:.54rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(250,248,245,.25); text-decoration:none; transition:color .2s; }
+.f-links a:hover { color:var(--white); }
+.f-copy { font-size:.48rem; color:rgba(250,248,245,.15); width:100%; text-align:center; padding-top:16px; border-top:1px solid rgba(255,255,255,.05); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+.reveal { opacity:1; transform:none; transition:opacity .8s ease,transform .8s ease; }
+.reveal.hidden { opacity:0; transform:translateY(20px); }
+.reveal.on { opacity:1; transform:none; }
+.d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+
+@media(max-width:900px){
+  nav{padding:0 20px;} .nav-sub,.nav-links{display:none;}
+  .hero{grid-template-columns:1fr;} .hero-left{padding:56px 24px;} .hero-right{height:80vw;}
+  .collection,.how,.conditions,.zones,.temos,.commande{padding:70px 20px;}
+  .caftan-grid{grid-template-columns:1fr 1fr;}
+  .steps{grid-template-columns:1fr 1fr;}
+  .conditions-grid,.zones-grid{grid-template-columns:1fr;}
+  .temo-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .ig{padding:60px 20px;} footer{padding:30px 20px;}
+}
+@media(max-width:560px){ .caftan-grid{grid-template-columns:1fr;} }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Caftan <em>LB</em></div>
+  <div class="nav-sub">Location de caftans marocains</div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#avis">Avis</a></li>
+    </ul>
+    <a href="#commande" class="nav-cta">Réserver</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-kicker">Location de caftans marocains</div>
+    <h1 class="hero-h1">Le caftan parfait<br><em>pour votre occasion</em></h1>
+    <div class="hero-line"></div>
+    <p class="hero-desc">Fiançailles, mariages, soirées — essayez et repartez avec votre caftan. Remise et retour à domicile sur Zellik &amp; Battice.</p>
+    <div class="hero-btns">
+      <a href="#collection" class="btn-dark">Voir la collection</a>
+      <a href="#location" class="btn-line">Comment ça marche</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">5+</div><div class="stat-l">Caftans</div></div>
+      <div><div class="stat-n">★ 5</div><div class="stat-l">Avis</div></div>
+      <div><div class="stat-n">2</div><div class="stat-l">Zones · Zellik &amp; Battice</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="assets/hero.jpg" alt="Riad marocain">
+  </div>
+</section>
+
+<section class="collection" id="collection">
+  <div class="col-header reveal">
+    <div>
+      <div class="section-tag">Collection</div>
+      <h2 class="section-h2">Nos caftans <em>disponibles</em></h2>
+    </div>
+    <a href="https://www.instagram.com/caftan_lb_/" target="_blank" class="ig-link">Voir tout @caftan_lb_ →</a>
+  </div>
+  <div class="nouveaute-banner reveal">✦ &nbsp; Nouvelles pièces régulièrement — suivez @caftan_lb_ pour être la première informée &nbsp; ✦</div>
+  <div class="caftan-grid">
+
+    <div class="caftan-card reveal">
+      <div class="card-slider" id="s1">
+        <div class="slides-track" id="t1">
+          <div class="slide"><img src="assets/c1_1.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c1_2.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c1_3.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c1_4.jpg" loading="lazy"></div>
+          <div class="slide"><video id="v1" loop playsinline preload="none" muted><source src="assets/c1.mp4" type="video/mp4"></video></div>
+        </div>
+        <button class="arr arr-p" onclick="prev('s1')">&#8592;</button>
+        <button class="arr arr-n" onclick="next('s1')">&#8594;</button>
+        <div class="dots" id="d1"></div>
+      </div>
+      <div class="card-info">
+        <span class="card-badge">Disponible</span>
+        <div class="card-name">Caftan <em>Zaynah</em></div>
+        <div class="card-price"><strong>Prix sur demande</strong> · location</div>
+        <a href="#commande" class="card-btn">Réserver</a>
+      </div>
+    </div>
+
+    <div class="caftan-card reveal d1">
+      <div class="card-slider" id="s2">
+        <div class="slides-track" id="t2">
+          <div class="slide"><img src="assets/c2_2.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c2_3.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c2_1.jpg" loading="lazy"></div>
+          <div class="slide"><video id="v2" loop playsinline preload="none" muted><source src="assets/c2.mp4" type="video/mp4"></video></div>
+        </div>
+        <button class="arr arr-p" onclick="prev('s2')">&#8592;</button>
+        <button class="arr arr-n" onclick="next('s2')">&#8594;</button>
+        <div class="dots" id="d2"></div>
+      </div>
+      <div class="card-info">
+        <span class="card-badge">Disponible</span>
+        <div class="card-name">Caftan <em>Nuit d'Orient</em></div>
+        <div class="card-price"><strong>Prix sur demande</strong> · location</div>
+        <a href="#commande" class="card-btn">Réserver</a>
+      </div>
+    </div>
+
+    <div class="caftan-card reveal d2">
+      <div class="card-slider" id="s3">
+        <div class="slides-track" id="t3">
+          <div class="slide"><img src="assets/c3_2.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c3_3.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c3_4.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c3_1.jpg" loading="lazy"></div>
+          <div class="slide"><video id="v3" loop playsinline preload="none" muted><source src="assets/c3.mp4" type="video/mp4"></video></div>
+        </div>
+        <button class="arr arr-p" onclick="prev('s3')">&#8592;</button>
+        <button class="arr arr-n" onclick="next('s3')">&#8594;</button>
+        <div class="dots" id="d3"></div>
+      </div>
+      <div class="card-info">
+        <span class="card-badge">Disponible</span>
+        <div class="card-name">Caftan <em>Rouge Impérial</em></div>
+        <div class="card-price"><strong>Prix sur demande</strong> · location</div>
+        <a href="#commande" class="card-btn">Réserver</a>
+      </div>
+    </div>
+
+    <div class="caftan-card reveal">
+      <div class="card-slider" id="s4">
+        <div class="slides-track" id="t4">
+          <div class="slide"><img src="assets/c4_2.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c4_3.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c4_1.jpg" loading="lazy"></div>
+          <div class="slide"><video id="v4" loop playsinline preload="none" muted><source src="assets/c4.mp4" type="video/mp4"></video></div>
+        </div>
+        <button class="arr arr-p" onclick="prev('s4')">&#8592;</button>
+        <button class="arr arr-n" onclick="next('s4')">&#8594;</button>
+        <div class="dots" id="d4"></div>
+      </div>
+      <div class="card-info">
+        <span class="card-badge">Disponible</span>
+        <div class="card-name">Caftan <em>Éclat de Vanille</em></div>
+        <div class="card-price"><strong>Prix sur demande</strong> · location</div>
+        <a href="#commande" class="card-btn">Réserver</a>
+      </div>
+    </div>
+
+    <div class="caftan-card reveal d1">
+      <div class="card-slider" id="s5">
+        <div class="slides-track" id="t5">
+          <div class="slide"><img src="assets/c5_1.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c5_2.jpg" loading="lazy"></div>
+          <div class="slide"><img src="assets/c5_3.jpg" loading="lazy"></div>
+          <div class="slide"><video id="v5" loop playsinline preload="none" muted><source src="assets/c5.mp4" type="video/mp4"></video></div>
+        </div>
+        <button class="arr arr-p" onclick="prev('s5')">&#8592;</button>
+        <button class="arr arr-n" onclick="next('s5')">&#8594;</button>
+        <div class="dots" id="d5"></div>
+      </div>
+      <div class="card-info">
+        <span class="card-badge new">Nouveau</span>
+        <div class="card-name">Caftan <em>Ombre d'Azur</em></div>
+        <div class="card-price"><strong>Prix sur demande</strong> · location</div>
+        <a href="#commande" class="card-btn">Réserver</a>
+      </div>
+    </div>
+
+    <div class="caftan-card card-placeholder reveal d2">
+      <div class="card-slider">
+        <div class="ph-icon">✨</div>
+        <div class="ph-txt">Nouvelle pièce<br>à venir</div>
+      </div>
+      <div class="card-info">
+        <div class="card-name" style="color:var(--stone)">Prochaine nouveauté</div>
+        <div class="card-price" style="color:var(--sand)">Suivez-nous sur Instagram</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="how" id="location">
+  <div class="reveal">
+    <div class="section-tag" style="color:var(--gold)">Location</div>
+    <h2 class="section-h2">Comment ça <em>marche ?</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-n">01</div><div class="step-ico">💬</div>
+      <div class="step-t">Prenez rendez-vous</div>
+      <div class="step-b">Les rendez-vous se font par message privé sur Instagram ou en remplissant le formulaire directement sur le site.</div>
+      <div class="step-note">⚠ Tout RDV avec plus de 15 min de retard non prévenu sera automatiquement annulé.</div>
+    </div>
+    <div class="step reveal d1">
+      <div class="step-n">02</div><div class="step-ico">💳</div>
+      <div class="step-t">Acompte &amp; caution</div>
+      <div class="step-b">Un acompte non remboursable est demandé pour bloquer le caftan. Une caution de 50 € est demandée — restituée intégralement au retour en bon état.</div>
+    </div>
+    <div class="step reveal d2">
+      <div class="step-n">03</div><div class="step-ico">👗</div>
+      <div class="step-t">Essayage &amp; remise</div>
+      <div class="step-b">Venez essayer et repartir avec votre caftan à domicile, sur Bruxelles ou Verviers. Pas de livraison — remise en mains propres uniquement.</div>
+      <div class="step-note">📍 Réservé exclusivement aux femmes.</div>
+    </div>
+    <div class="step reveal d3">
+      <div class="step-n">04</div><div class="step-ico">🔄</div>
+      <div class="step-t">Retour à domicile</div>
+      <div class="step-b">Après votre occasion, rapportez le caftan à la même adresse. La caution est restituée si le caftan est rendu propre et en parfait état.</div>
+      <div class="step-note">⚠ Retard excessif = retenue partielle de la caution.</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="zones">
+  <div class="reveal">
+    <div class="section-tag">Disponibilité</div>
+    <h2 class="section-h2">Zones de <em>remise &amp; retour</em></h2>
+  </div>
+  <div class="zones-grid">
+    <div class="zone reveal">
+      <div class="zone-city"><em>Zellik</em> &amp; alentours</div>
+      <div class="zone-b">Remise et retour à domicile dans la région de Zellik. Adresse communiquée lors de la confirmation du rendez-vous par message privé.</div>
+    </div>
+    <div class="zone reveal d1">
+      <div class="zone-city"><em>Battice</em> &amp; alentours</div>
+      <div class="zone-b">Remise et retour à domicile dans la région de Battice. Adresse communiquée lors de la confirmation du rendez-vous par message privé.</div>
+    </div>
+  </div>
+</section>
+
+<section class="temos" id="avis">
+  <div class="reveal">
+    <div class="section-tag">Avis clients</div>
+    <h2 class="section-h2">Ce qu'elles <em>disent</em></h2>
+  </div>
+  <div class="temo-grid">
+    <div class="temo reveal"><div class="temo-stars">★★★★★</div><p class="temo-text">« Coucouuu ma belle petit retour, un grand grand merci pour tout ! C'était magnifique, je regrette absolument PAS ! En plus on m'a bien complimenté haha »</p><div class="temo-author"><div class="temo-av">✦</div><div><div class="temo-nm">Cliente anonyme</div><div class="temo-lc">Via Instagram</div></div></div></div>
+    <div class="temo reveal d1"><div class="temo-stars">★★★★★</div><p class="temo-text">« Un grand merci pour tes conseils, ta disponibilité et ta flexibilité. Tu m'as vraiment sauvée pour ma tenue ! Trop contente de t'avoir découvert, à très bientôt et merci encore 🤍 »</p><div class="temo-author"><div class="temo-av">✦</div><div><div class="temo-nm">Cliente anonyme</div><div class="temo-lc">Via Instagram</div></div></div></div>
+    <div class="temo reveal d2"><div class="temo-stars">★★★★★</div><p class="temo-text">« En tout cas très belle robe, super simple et élégante comme j'aime. J'ai reçu que des compliments, merci encore 🤍 »</p><div class="temo-author"><div class="temo-av">✦</div><div><div class="temo-nm">Cliente anonyme</div><div class="temo-lc">Via Instagram</div></div></div></div>
+  </div>
+</section>
+
+<section class="commande" id="commande">
+  <div class="commande-inner">
+    <div class="reveal">
+      <div class="section-tag">Réservation</div>
+      <h2 class="section-h2">Réservez votre <em>caftan</em></h2>
+      <p class="commande-sub">Remplissez ce formulaire ou contactez-nous directement par message privé sur Instagram. Je vous confirmerai la disponibilité et l'adresse de remise rapidement.</p>
+    </div>
+    <form class="form reveal" onsubmit="sendForm(event)" id="reservForm">
+      <div class="form-row">
+        <div class="fg"><label>Prénom &amp; nom</label><input type="text" placeholder="Yasmine Alaoui" required></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="votre@email.com" required></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Téléphone / WhatsApp</label><input type="tel" placeholder="+32 xxx xx xx xx" required></div>
+        <div class="fg"><label>Instagram (@)</label><input type="text" placeholder="@votre_instagram"></div>
+      </div>
+      <div class="fg" id="fg-caftans">
+        <label>Caftan(s) souhaité(s) <span style="color:var(--stone);font-size:.42rem;letter-spacing:.1em;text-transform:none;font-weight:300">(plusieurs choix possibles)</span></label>
+        <div class="caftan-checks">
+          <label class="check-item"><input type="checkbox" name="caftans" value="Caftan Zaynah — Vert olive"><span>Caftan Zaynah — Vert olive</span></label>
+          <label class="check-item"><input type="checkbox" name="caftans" value="Caftan Nuit d'Orient — Noir"><span>Caftan Nuit d'Orient — Noir</span></label>
+          <label class="check-item"><input type="checkbox" name="caftans" value="Caftan Rouge Impérial"><span>Caftan Rouge Impérial</span></label>
+          <label class="check-item"><input type="checkbox" name="caftans" value="Caftan Éclat de Vanille"><span>Caftan Éclat de Vanille</span></label>
+          <label class="check-item"><input type="checkbox" name="caftans" value="Caftan Ombre d'Azur"><span>Caftan Ombre d'Azur</span></label>
+          <label class="check-item"><input type="checkbox" name="caftans" value="Autre / voir plus de pièces"><span>Autre / je souhaite voir plus de pièces</span></label>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Date souhaitée pour le RDV</label><input type="date" required></div>
+        <div class="fg">
+          <label>Heure souhaitée</label>
+          <select required>
+            <option value="" disabled selected>Choisissez un créneau</option>
+            <option>10h00</option><option>10h30</option><option>11h00</option><option>11h30</option>
+            <option>12h00</option><option>14h00</option><option>14h30</option><option>15h00</option>
+            <option>15h30</option><option>16h00</option><option>16h30</option><option>17h00</option>
+            <option>17h30</option><option>18h00</option><option>18h30</option><option>19h00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label>Zone</label>
+          <select required>
+            <option value="" disabled selected>Votre zone</option>
+            <option>Zellik &amp; alentours</option>
+            <option>Battice &amp; alentours</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Taille</label>
+          <select>
+            <option value="" disabled selected>Votre taille</option>
+            <option>XS (36)</option><option>S (38)</option><option>M (40)</option>
+            <option>L (42)</option><option>XL (44)</option><option>Je ne sais pas encore</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Type d'occasion</label>
+        <select>
+          <option value="" disabled selected>Votre occasion</option>
+          <option>Mariage</option><option>Fiançailles</option>
+          <option>Soirée / Fête</option><option>Photoshoot</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="fg"><label>Message / Questions</label><textarea placeholder="Précisions, questions, accessoires souhaités…"></textarea></div>
+      <p class="form-note">
+        📍 Remise &amp; retour à domicile · Bruxelles &amp; Verviers uniquement<br>
+        💳 Acompte non remboursable + caution 50 € · 👩 Réservé aux femmes<br>
+        Je vous confirme votre rendez-vous sous 24h
+      </p>
+      <div class="form-submit"><button type="submit" class="btn-submit">Envoyer ma demande</button></div>
+    </form>
+    <div class="form-success" id="fsuccess">
+      <div style="font-size:1.6rem;margin-bottom:12px">✦</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:10px">Merci pour votre demande !</div>
+      <div style="font-size:.8rem;color:var(--muted);line-height:1.9">Votre réservation a bien été reçue.<br>Je reviens vers vous très rapidement pour confirmer les détails. 🤍</div>
+    </div>
+  </div>
+</section>
+
+<section class="ig">
+  <div class="section-tag reveal" style="justify-content:center;color:var(--gold)">Suivez-nous</div>
+  <h2 class="section-h2 reveal">Toute la collection sur <em>Instagram</em></h2>
+  <p class="ig-sub reveal">Nouvelles pièces, looks de nos clientes et disponibilités — @caftan_lb_</p>
+  <a href="https://www.instagram.com/caftan_lb_/" target="_blank" class="ig-btn reveal">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    @caftan_lb_
+  </a>
+  <p class="ig-handle reveal">Location · Zellik &amp; Battice · Réservé aux femmes</p>
+</section>
+
+<footer>
+  <div class="f-logo">Caftan <em>LB</em></div>
+  <ul class="f-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#location">Comment ça marche</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#commande">Réserver</a></li>
+    <li><a href="https://www.instagram.com/caftan_lb_/" target="_blank">Instagram</a></li>
+  </ul>
+  <p class="f-copy">© 2025 Caftan LB · Location de caftans marocains · Zellik &amp; Battice · Réservé aux femmes</p>
+</footer>
+
+<script>
+const revObs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add("on"); }), {threshold:.08});
+document.querySelectorAll(".reveal").forEach(e => {
+  e.classList.add("hidden");
+  revObs.observe(e);
+});
+
+const state = {};
+
+function initSlider(id) {
+  const slider = document.getElementById(id);
+  if (!slider) return;
+  const track = slider.querySelector(".slides-track");
+  const slides = track.querySelectorAll(".slide");
+  const total = slides.length;
+  state[id] = { idx: 0, total };
+  const dotsEl = slider.querySelector(".dots");
+  dotsEl.innerHTML = "";
+  slides.forEach((_, i) => {
+    const btn = document.createElement("button");
+    btn.className = "dot" + (i === 0 ? " active" : "");
+    btn.onclick = () => goTo(id, i);
+    dotsEl.appendChild(btn);
+  });
+  render(id, false);
+}
+
+function render(id, animate) {
+  const slider = document.getElementById(id);
+  const track = slider.querySelector(".slides-track");
+  const { idx } = state[id];
+  if (animate) {
+    track.classList.add("animating");
+    setTimeout(() => track.classList.remove("animating"), 400);
+  }
+  track.style.transform = "translate3d(-" + (idx * 100) + "%, 0, 0)";
+  slider.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+  slider.querySelectorAll(".slide").forEach((slide, i) => {
+    const v = slide.querySelector("video");
+    if (!v) return;
+    if (i === idx) { v.muted = true; v.play().catch(() => {}); }
+    else v.pause();
+  });
+}
+
+function next(id) {
+  const s = state[id];
+  s.idx = (s.idx + 1) % s.total;
+  render(id, true);
+}
+function prev(id) {
+  const s = state[id];
+  s.idx = (s.idx - 1 + s.total) % s.total;
+  render(id, true);
+}
+function goTo(id, idx) {
+  state[id].idx = idx;
+  render(id, true);
+}
+
+["s1","s2","s3","s4","s5"].forEach(initSlider);
+
+document.querySelectorAll(".card-slider").forEach(slider => {
+  let startX = 0;
+  slider.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, {passive:true});
+  slider.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const id = slider.id;
+    if (id && Math.abs(dx) > 40) dx < 0 ? next(id) : prev(id);
+  });
+});
+
+function sendForm(e) {
+  e.preventDefault();
+  const f = e.target;
+  const btn = f.querySelector('.btn-submit');
+  btn.textContent = 'Envoi en cours…';
+  btn.disabled = true;
+
+  // Collect fields
+  const v = (lbl) => {
+    for (let fg of f.querySelectorAll('.fg')) {
+      const l = fg.querySelector('label');
+      if (l && l.textContent.trim().startsWith(lbl)) {
+        const inp = fg.querySelector('input,select,textarea');
+        return inp ? inp.value.trim() : '';
+      }
+    }
+    return '';
+  };
+
+  const nom      = v('Prénom');
+  const email    = v('Email');
+  const tel      = v('Téléphone');
+  const ig       = v('Instagram');
+  // Collect checked caftans
+  const checked = [...f.querySelectorAll('input[name="caftans"]:checked')].map(c => c.value);
+  if (checked.length === 0) {
+    alert('Veuillez sélectionner au moins un caftan.');
+    btn.textContent = 'Envoyer ma demande';
+    btn.disabled = false;
+    return;
+  }
+  const caftan = checked.join(', ');
+  const date     = v('Date');
+  const heure    = v('Heure');
+  const zone     = v('Zone');
+  const taille   = v('Taille');
+  const occasion = v('Type');
+  const message  = v('Message');
+
+  const dateFormatted = date ? new Date(date).toLocaleDateString('fr-BE', {weekday:'long', day:'numeric', month:'long', year:'numeric'}) : '-';
+
+  // === EMAIL 1 : à vous (admin) ===
+  const adminParams = {
+    to_email:  'labyad.ism@gmail.com',
+    reply_to:  email,
+    subject:   'Nouvelle réservation — ' + caftan,
+    nom:       nom,
+    email:     email,
+    tel:       tel,
+    instagram: ig || '-',
+    caftan:    caftan,
+    date:      dateFormatted,
+    heure:     heure,
+    zone:      zone,
+    taille:    taille || '-',
+    occasion:  occasion || '-',
+    message:   message || '-'
+  };
+
+  // === EMAIL 2 : à la cliente (confirmation) ===
+  const clientParams = {
+    to_email:  email,
+    to_name:   nom,
+    caftan:    caftan,
+    date:      dateFormatted,
+    heure:     heure,
+    zone:      zone
+  };
+
+  Promise.all([
+    emailjs.send('service_jr8gkol', 'template_8m8eonp', adminParams),
+    emailjs.send('service_jr8gkol', 'template_rzdoe9k', clientParams)
+  ]).then(() => {
+    console.log('Emails envoyés avec succès');
+  }).catch((err) => {
+    console.warn('EmailJS:', err);
+  });
+
+  f.style.display = 'none';
+  document.getElementById('fsuccess').style.display = 'block';
+}
+
+emailjs.init({ publicKey: "SVXvtm5AyraMU8SaT" });
+</script>
+</body>
+</html>
